@@ -17,7 +17,6 @@ jobs:
   verify:
     uses: JorisJonkers-dev/github-workflows/.github/workflows/jvm-ci.yml@8b5462a796f022647dfc44123ddb3655cc3c2f28 # v0.45.3
     with:
-      require-package-proxy: true
       java-version: '21'
       working-directory: '.'
       lint-gradle-args: check
