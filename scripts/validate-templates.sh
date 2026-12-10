@@ -198,11 +198,14 @@ import sys
 
 # A repository that requires actions to be pinned to a full-length commit SHA
 # fails at startup on any other `uses:`. Allowed exceptions: local `./` paths,
-# `docker://` references, and the {{github_workflows_ref}} placeholder that
-# bootstrap renders to a published github-workflows tag or SHA.
+# `docker://` references, the {{github_workflows_ref}} placeholder that
+# bootstrap renders to a published github-workflows tag, and
+# JorisJonkers-dev/github-workflows at its major tag (`@v1`), which every
+# release of it moves (its VERSIONING.md).
 root = pathlib.Path(sys.argv[1])
 uses_re = re.compile(r"""^\s*(?:-\s+)?['"]?uses['"]?\s*:\s*['"]?([^'"\s#]+)""")
 sha_re = re.compile(r"@[0-9a-f]{40}$")
+major_re = re.compile(r"^JorisJonkers-dev/github-workflows/.+@v[0-9]+$")
 files = sorted(
     list((root / ".github/workflows").glob("*.yml"))
     + list((root / "templates").glob("**/*.yml.tmpl"))
@@ -219,7 +222,7 @@ for path in files:
             continue
         if "@" not in ref:
             continue
-        if not sha_re.search(ref):
+        if not sha_re.search(ref) and not major_re.match(ref):
             bad.append(f"{path.relative_to(root)}:{number}: {ref}")
 if bad:
     raise SystemExit("actions must be pinned by full commit SHA:\n  " + "\n  ".join(bad))
