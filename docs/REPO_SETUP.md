@@ -69,14 +69,14 @@
    indexes.
 13. **Opt into Project or hygiene callers** by copying the
     relevant file from `templates/workflows/` after replacing
-    `{{github_workflows_ref}}` with a published `github-workflows` tag. The
-    reusable workflow must exist at that tag.
-    The caller templates and every action in them are pinned by full commit
-    SHA (`uses: owner/repo@<40-hex> # vX.Y.Z`), so repositories created from
-    this template work with the repository setting "Require actions to be
-    pinned to a full-length commit SHA"; with a tag or branch ref the workflow
-    fails at startup, before any job runs. Renovate keeps the pins current: it
-    reads the version comment and bumps SHA and comment together.
+    `{{github_workflows_ref}}` with `v1`, the major tag of `github-workflows`,
+    which every release of it moves. The reusable workflow must exist there.
+    Every third-party action in the caller templates is pinned by full commit
+    SHA (`uses: owner/repo@<40-hex> # vX.Y.Z`); Renovate keeps those pins
+    current, reading the version comment and bumping SHA and comment together.
+    github-workflows itself is called at `@v1`, so leave the repository
+    setting "Require actions to be pinned to a full-length commit SHA" off:
+    with it on, a tag ref fails at startup, before any job runs.
     `scripts/validate-templates.sh` fails on any other `uses:`.
 14. **Review Docker pattern skeletons** in `templates/docker-patterns/` only as
     design references. They are not production Dockerfiles.

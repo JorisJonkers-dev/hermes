@@ -25,12 +25,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # Go modules come through the estate's package proxy (JorisJonkers-dev/workspace#167).
-      - uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@8b5462a796f022647dfc44123ddb3655cc3c2f28 # v0.45.3
-        with:
-          token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
-          require-package-proxy: true
-
       - uses: jdx/mise-action@f5be966e4a917d54244728e6a5fdcd1d93a35e6c # v5.2.6
         with:
           cache: true
@@ -65,21 +59,6 @@ jobs:
 
       - name: Container image builds
         if: ${{ !cancelled() }}
-        env:
-          PACKAGES_PROXY_TOKEN: ${{ secrets.PACKAGES_PROXY_TOKEN }}
         run: |
           set -euo pipefail
-          args=()
-          if [ -n "$PACKAGES_PROXY_TOKEN" ]; then
-            printf '::add-mask::%s\n' "$PACKAGES_PROXY_TOKEN"
-            umask 077
-            netrc="$RUNNER_TEMP/packages-netrc"
-            {
-              printf 'machine packages.jorisjonkers.dev\n'
-              printf 'login packages\n'
-              printf 'password %s\n' "$PACKAGES_PROXY_TOKEN"
-            } > "$netrc"
-            args+=(--secret "id=packages-netrc,src=$netrc"
-              --build-arg GOPROXY=https://packages.jorisjonkers.dev/go)
-          fi
-          docker build --build-arg VERSION=ci "${args[@]}" -t {{service_name}}:ci .
+          docker build --build-arg VERSION=ci -t {{service_name}}:ci .
