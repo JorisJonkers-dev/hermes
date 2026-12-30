@@ -1,7 +1,7 @@
 # Exact pins, as the estate's testing standard asks. Renovate bumps them.
-httpx==0.28.1
-PyYAML==6.0.3
-pytest==9.0.3
-pytest-cov==7.0.0
-ruff==0.14.3
-ruamel.yaml==0.18.16
+httpx==0.29.0
+PyYAML==6.0.5
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.8
+ruamel.yaml==0.19.1
