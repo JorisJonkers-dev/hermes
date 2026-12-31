@@ -8,7 +8,7 @@
 # Hermes 0.23.2 is not on PyPI (the newest release there is 0.19.0), so it installs from the
 # tag's commit. v0.23.2 = ae2a81ccc00e9b7c06301523e5bb09608397149c.
 
-ARG PYTHON_IMAGE=python:3.14-slim-trixie@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f
+ARG PYTHON_IMAGE=python:3.14-slim-trixie@sha256:6d1ef73b35eb9aa9e2e268517bc82e2e8ec7a74dbac397b46c70b020331084d0
 
 # hadolint ignore=DL3006
 FROM ${PYTHON_IMAGE} AS build
